@@ -3,7 +3,7 @@
     {
       "image1": "../../images/team/basiratabdullahi.png",
       "name1": "BASIRAT ABDULLAHI",
-      "title1": "VENTURE STUDIO & BUSINESS DEV. LEAD",
+      "title1": "CHIEF OPERATING OFFICER",
       "id": "staticBackdrop2",
       "link": "https://www.linkedin.com/in/basirat-arike-abdullahi/"
     },
@@ -22,13 +22,6 @@
       "link": "https://www.linkedin.com/in/adam-yakub-aca-2848a2170/"
     },
     {
-      "image1": "../../images/team/olatokunbo.png",
-      "name1": "OLATOKUNBO AIYENIMELO",
-      "title1": "HR & SHARED SERVICES LEAD",
-      "id": "staticBackdrop7",
-      "link": "https://www.linkedin.com/in/olatokunbo-aiyenimelo-2880277b/"
-    },
-    {
       "image1": "../../images/team/paradise.png",
       "name1": "PARADISE OKORONKWO",
       "title1": "PROGRAMS ASSOCIATE",
@@ -41,6 +34,36 @@
       "title1": "HR CONSULTANT",
       "id": "staticBackdrop5",
       "link": "https://www.linkedin.com/in/christopher-ehidiamen-5873b734/"
+    },
+    {
+      "image1": "../../images/team/adekunleadetokunbo.jpeg",
+      "name1": "ADEKUNLE ADETOKUNBO",
+      "title1": "SNR ANALYST, BUSINESS DEVELOPMENT",
+      "id": "staticBackdrop9"
+    },
+    {
+      "image1": "../../images/team/igbagbodayoaboderin.jpeg",
+      "name1": "IGBAGBODAYO ABODERIN",
+      "title1": "SNR ANALYST, ACCOUNTING & FINANCE",
+      "id": "staticBackdrop10"
+    },
+    {
+      "image1": "../../images/team/ayotomiwaogunrekun.jpeg",
+      "name1": "AYOTOMIWA OGUNREKUN",
+      "title1": "SNR ANALYST, PROGRAMS",
+      "id": "staticBackdrop11"
+    },
+    {
+      "image1": "../../images/team/oluwafunmilayoodusote.jpeg",
+      "name1": "OLUWAFUNMILAYO ODUSOTE",
+      "title1": "ANALYST, PROGRAMS",
+      "id": "staticBackdrop12"
+    },
+    {
+      "image1": "../../images/team/tosinoyeniran.jpeg",
+      "name1": "TOSIN OYENIRAN",
+      "title1": "ANALYST, M&E/PROGRAMS",
+      "id": "staticBackdrop13"
     },
     {
       "image1": "../../images/team/ai-frontdesk.png",

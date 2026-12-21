@@ -87,10 +87,12 @@ export async function submitBusinessCheckup(answers: Answers): Promise<SubmitRes
   if (process.env.RESEND_API_KEY && notifyEmail && fromEmail) {
     try {
       const resend = new Resend(process.env.RESEND_API_KEY);
+      // EMAIL_SUBJECT_PREFIX (e.g. "[DEV]") marks mail from non-production deploys; unset in production.
+      const subjectPrefix = process.env.EMAIL_SUBJECT_PREFIX?.trim();
       await resend.emails.send({
         from: fromEmail,
         to: notifyEmail,
-        subject: `Business Diagnostic: ${businessName || fullName} — ${rec.mainService}`,
+        subject: `${subjectPrefix ? `${subjectPrefix} ` : ""}Business Diagnostic: ${businessName || fullName} — ${rec.mainService}`,
         html: answersToEmailHtml(answers, rec),
       });
     } catch (error) {
@@ -98,10 +100,9 @@ export async function submitBusinessCheckup(answers: Answers): Promise<SubmitRes
     }
   }
 
-  // Flat payload (raw answers + the computed summary, both at the top level) so
-  // 8thGear Internal Tools' generic payload table — which humanizes each key as
-  // its own row — renders something close to a full "lead record" with zero
-  // changes needed on that side.
+  // Flat payload (raw answers + the computed summary, both at the top level): the
+  // diagnostic* keys are what 8thGear Internal Tools' recommendation card and D5
+  // reports read. `fields` gives it each answered question's wording, in order.
   try {
     await notifyFormSubmission({
       id,
@@ -120,6 +121,7 @@ export async function submitBusinessCheckup(answers: Answers): Promise<SubmitRes
         diagnosticUrgency: rec.urgency,
       },
       submitterEmail: email || null,
+      fields: getVisibleQuestions(answers).map((q) => ({ key: q.key, label: q.label })),
     });
   } catch (error) {
     console.error("business-checkup: failed to notify 8thGear Internal Tools", error);

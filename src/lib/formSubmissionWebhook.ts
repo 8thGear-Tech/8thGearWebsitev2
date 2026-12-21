@@ -20,11 +20,19 @@ import { createHmac } from "node:crypto";
  * too rather than silently sending one: a misconfigured secret should be loud in the
  * logs, not a webhook that quietly never arrives.
  */
+export type FormSubmissionField = { key: string; label: string };
+
 export async function notifyFormSubmission(submission: {
   id: string;
   formName: string;
   payload: Record<string, unknown>;
   submitterEmail?: string | null;
+  /**
+   * The questions this submission answered, in the order they were asked, with
+   * their full wording. Internal Tools uses it to label payload keys (e.g. "G01")
+   * and to keep their order, which its JSONB payload column doesn't preserve.
+   */
+  fields?: FormSubmissionField[];
 }): Promise<void> {
   const webhookUrl = process.env.FORM_SUBMISSIONS_WEBHOOK_URL;
   if (!webhookUrl) return;
@@ -42,5 +50,10 @@ export async function notifyFormSubmission(submission: {
     "x-webhook-signature": `sha256=${signature}`,
   };
 
-  await fetch(webhookUrl, { method: "POST", headers, body });
+  const response = await fetch(webhookUrl, { method: "POST", headers, body });
+  // fetch only rejects on network errors, so a 401 (secret mismatch) or 503 (secret unset on
+  // the receiving side) would otherwise pass silently; throwing lets the caller log it.
+  if (!response.ok) {
+    throw new Error(`Webhook responded ${response.status}: ${await response.text().catch(() => "")}`);
+  }
 }

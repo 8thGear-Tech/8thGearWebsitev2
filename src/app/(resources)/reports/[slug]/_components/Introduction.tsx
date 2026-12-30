@@ -71,7 +71,9 @@ export function About({ about }: { about: ImpactReport["about"] }) {
           <Reveal>
             <div className={`${CUT_CORNER} h-full bg-report-purple p-8 text-white lg:p-12`}>
               <h3 className="font-medium text-report-pink">Our mission</h3>
-              <p className="mt-3 text-pretty font-heading text-xl leading-relaxed lg:text-2xl lg:leading-relaxed">{about.mission}</p>
+              <p className="mt-3 text-pretty font-heading text-xl leading-relaxed lg:text-2xl lg:leading-relaxed">
+                {about.mission}
+              </p>
             </div>
           </Reveal>
           <Reveal delay={0.1}>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { FiDownload } from "react-icons/fi";
 import type { ImpactReport, ReportImage, Stat, Tone } from "@/data/reports/types";
@@ -41,11 +41,95 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
   );
 }
 
-export function SectionTitle({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function SectionTitle({ children }: { children: string }) {
   return (
-    <Reveal>
-      <h2 className={`text-balance text-4xl font-medium text-report-magenta lg:text-5xl ${className}`}>{children}</h2>
-    </Reveal>
+    <h2 className="text-balance text-4xl font-medium text-report-magenta lg:text-5xl">
+      <Words text={children} />
+    </h2>
+  );
+}
+
+/** Text that arrives word by word. */
+export function Words({ text, delay = 0 }: { text: string; delay?: number }) {
+  return (
+    <motion.span
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+      transition={{ staggerChildren: 0.05, delayChildren: delay }}
+    >
+      {text.split(" ").map((word, index) => (
+        <Fragment key={index}>
+          {index > 0 && " "}
+          <motion.span
+            variants={{ hidden: { opacity: 0, y: "0.7em", rotate: 5 }, shown: { opacity: 1, y: 0, rotate: 0 } }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="inline-block origin-bottom-left"
+          >
+            {word}
+          </motion.span>
+        </Fragment>
+      ))}
+    </motion.span>
+  );
+}
+
+/** Slides in from one side. The page clips sideways overflow, so this never adds a scrollbar. */
+export function SlideIn({
+  children,
+  from,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  from: "left" | "right";
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: from === "left" ? -56 : 56 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+      transition={{ duration: 0.8, ease: EASE, delay }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Uncovers its contents from one side. The outer box is what gets watched: a fully
+ * clipped element never counts as in view, so it could not trigger itself. A sliver stays
+ * uncovered for the same reason: lazy images inside would otherwise not start loading.
+ */
+export function Wipe({ children, from, className }: { children: ReactNode; from: "left" | "right"; className?: string }) {
+  const closed = from === "left" ? "inset(0% 99.5% 0% 0%)" : "inset(0% 0% 0% 99.5%)";
+  return (
+    <motion.div initial="closed" whileInView="open" viewport={{ once: true, amount: 0.25 }} className={className}>
+      <motion.div
+        variants={{ closed: { clipPath: closed }, open: { clipPath: "inset(0% 0% 0% 0%)" } }}
+        transition={{ duration: 1.1, ease: EASE }}
+        className="h-full motion-reduce:[clip-path:none]!"
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/** A rule that draws itself from the left. */
+export function DrawnLine({ className = "", delay = 0 }: { className?: string; delay?: number }) {
+  return (
+    <motion.div
+      aria-hidden
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1, ease: EASE, delay }}
+      className={`origin-left ${className}`}
+    />
   );
 }
 
@@ -85,14 +169,15 @@ export function CountUp({ value, still = false }: { value: string; still?: boole
   );
 }
 
-export function StatRow({ stats, tone }: { stats: Stat[]; tone: Tone }) {
+/** `compact` suits a half-width column, where three large naira figures would not fit. */
+export function StatRow({ stats, tone, compact = false }: { stats: Stat[]; tone: Tone; compact?: boolean }) {
   if (stats.length === 0) return null;
   return (
-    <dl className="grid gap-x-10 gap-y-6 sm:grid-flow-col sm:auto-cols-fr">
+    <dl className={`grid gap-y-6 sm:grid-flow-col ${compact ? "gap-x-7 sm:auto-cols-auto" : "gap-x-10 sm:auto-cols-fr"}`}>
       {stats.map((stat, index) => (
         <Reveal key={stat.label} delay={index * 0.08} className="flex flex-col-reverse justify-end">
           <dt className="mt-1 text-sm leading-snug">{stat.label}</dt>
-          <dd className={`font-heading text-4xl lg:text-5xl ${toneText[tone]}`}>
+          <dd className={`font-heading text-4xl ${compact ? "lg:text-3xl xl:text-4xl" : "lg:text-5xl"} ${toneText[tone]}`}>
             <CountUp value={stat.value} still={stat.still} />
           </dd>
         </Reveal>

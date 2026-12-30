@@ -35,6 +35,8 @@ export type Pillar = {
   title: string;
   summary: string;
   intro: string;
+  /** The two or three figures that stand for this pillar on the overview page. */
+  highlights: Stat[];
   tone: Tone;
   image: string;
   stories: Story[];

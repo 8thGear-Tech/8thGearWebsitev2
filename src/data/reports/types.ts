@@ -51,6 +51,11 @@ export type ImpactReport = {
   cover: string;
   ogImage: string;
   heroImage: string;
+  /**
+   * The cover's year lettering, one transparent image per digit, placed on a `width` x `height` canvas.
+   * Without it the hero draws the year in the heading font.
+   */
+  yearArt?: { width: number; height: number; digits: { src: string; x: number; y: number; width: number; height: number }[] };
   /** Leave out when there is no PDF: every download button is then hidden. */
   pdf?: { href: string; size: string };
   welcome: { image: ReportImage; lead: string; body: string[]; name: string; role: string };

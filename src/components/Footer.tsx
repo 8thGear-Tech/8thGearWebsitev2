@@ -20,6 +20,7 @@ const exploreLinks = [
   { href: "/venture-studio", label: "Venture Studio" },
   { href: "/resources", label: "Resources & Materials" },
   { href: "/insights", label: "Insights & Publications" },
+  { href: "/reports", label: "Impact Reports" },
   { href: "/events", label: "Events" },
 ];
 

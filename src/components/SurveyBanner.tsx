@@ -2,8 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
+/** The Business Checkup pop-up and banner, on every page except the impact reports. */
 export function SurveyBanner() {
+  const pathname = usePathname();
+  if (pathname === "/reports" || pathname.startsWith("/reports/")) return null;
+  return <SurveyPrompts />;
+}
+
+function SurveyPrompts() {
   const [showModal, setShowModal] = useState(false);
   const [showBanner, setShowBanner] = useState(false);
   const bannerRef = useRef<HTMLDivElement>(null);
@@ -33,6 +41,8 @@ export function SurveyBanner() {
     return () => {
       clearTimeout(t);
       window.removeEventListener("resize", updateHeight);
+      // Leaving for a page without the banner must not leave a gap above the navbar.
+      document.documentElement.style.setProperty("--banner-height", "0px");
     };
   }, [showBanner]);
 

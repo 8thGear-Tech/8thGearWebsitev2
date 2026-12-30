@@ -113,6 +113,10 @@ export const impactReport2026: ImpactReport = {
       title: "MSME Marketplace & Enabling Environment",
       summary: "One front door: free Thursday advisory, business centre access, legal, finance, and digital tools.",
       intro: "One front door for every MSME: free advice every Thursday, 9:00 a.m. to 3:00 p.m.",
+      highlights: [
+        { value: "960+", label: "MSMEs in our community" },
+        { value: "10%", label: "member discount on selected 8thGear services" },
+      ],
       tone: "green",
       image: img("pillar-1"),
       stories: [
@@ -140,6 +144,11 @@ export const impactReport2026: ImpactReport = {
       title: "Investment Readiness & Accountability",
       summary: "Sharpening business models, pitching for catalytic grants, and structured accountability for growth.",
       intro: "Getting businesses ready for customers, capital and growth, and staying beside them as they grow.",
+      highlights: [
+        { value: "₦26M", label: "in grants won by 9 founders at the MORE pitch competition" },
+        { value: "37", label: "businesses mentored through BAM" },
+        { value: "₦37.14M", label: "in learner incentives disbursed on behalf of DBN" },
+      ],
       tone: "magenta",
       image: img("pillar-2"),
       stories: [
@@ -356,6 +365,10 @@ export const impactReport2026: ImpactReport = {
       summary: "Turning early-stage ideas and university research into scalable, market-ready ventures.",
       intro:
         "Building ventures alongside founders, from the research lab to the market, and connecting the ecosystem that helps them grow.",
+      highlights: [
+        { value: "20", label: "research teams incubated with FUTA" },
+        { value: "₦15M", label: "in equity investment for the top five" },
+      ],
       tone: "purple",
       image: img("pillar-3"),
       stories: [
@@ -419,11 +432,16 @@ export const impactReport2026: ImpactReport = {
     },
     {
       id: "pillar-4",
-      navLabel: "Talent",
+      navLabel: "Employability",
       title: "Talent & Youth Employability",
       summary: "Training young digital talent and placing job-ready graduates inside growing MSMEs.",
       intro:
         "Money and operations alone don’t grow a business. MSMEs grow through people: skilled hands who can market, analyse, create and build. That is why we train young talent for MSMEs, and why the businesses we support are now hosting the young people we train.",
+      highlights: [
+        { value: "199 of 202", label: "completed employability training" },
+        { value: "167", label: "internship placements" },
+        { value: "108", label: "deep-tech learners trained" },
+      ],
       tone: "green",
       image: img("pillar-4"),
       stories: [

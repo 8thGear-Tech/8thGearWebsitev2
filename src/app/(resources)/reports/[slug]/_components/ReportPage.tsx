@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { MotionConfig } from "framer-motion";
+import { reportOverviewPath } from "@/data/reports/paths";
 import type { ImpactReport } from "@/data/reports/types";
 import { ChapterNav } from "./ChapterNav";
 import { ReportHero } from "./ReportHero";
@@ -8,7 +10,10 @@ import { About, Welcome } from "./Introduction";
 import { Glance, Voices } from "./Glance";
 import { Pillars } from "./Pillars";
 import { Chapter } from "./Chapter";
-import { Closing, LookingAhead, More, Partners, Thanks } from "./Closing";
+import { Closing, Partners, Thanks } from "./Closing";
+import { More } from "./More";
+import { LookingAhead } from "./LookingAhead";
+import { DownloadButton } from "./primitives";
 
 export function ReportPage({ report }: { report: ImpactReport }) {
   const chapters = [
@@ -26,7 +31,20 @@ export function ReportPage({ report }: { report: ImpactReport }) {
     <MotionConfig reducedMotion="user">
       {/* `clip`, not `hidden`: a hidden overflow would stop the chapter bar from sticking. */}
       <article className="overflow-x-clip bg-white text-report-ink">
-        <ReportHero report={report} />
+        <ReportHero
+          report={report}
+          actions={
+            <>
+              <DownloadButton pdf={report.pdf} className="bg-white text-report-purple" />
+              <Link
+                href={reportOverviewPath(report.slug)}
+                className="border border-white/60 px-6 py-3 font-heading font-medium transition-colors hover:bg-white/10"
+              >
+                Short on time? See the overview
+              </Link>
+            </>
+          }
+        />
         <ChapterNav chapters={chapters} pdf={report.pdf} />
         <Welcome welcome={report.welcome} />
         <About about={report.about} />

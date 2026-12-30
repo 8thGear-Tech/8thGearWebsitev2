@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { ImpactReport } from "@/data/reports/types";
-import { DownloadButton, EASE } from "./primitives";
+import { EASE } from "./primitives";
 
 // Nothing here starts out transparent, so the hero is readable before JavaScript has loaded.
-export function ReportHero({ report }: { report: ImpactReport }) {
+export function ReportHero({ report, label, actions }: { report: ImpactReport; label?: string; actions: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -30,7 +30,10 @@ export function ReportHero({ report }: { report: ImpactReport }) {
         </motion.div>
       </div>
 
-      <motion.div style={{ rotate: flowerRotate }} className="absolute -bottom-48 -right-40 -z-10 w-130 lg:-bottom-64 lg:-right-24 lg:w-190">
+      <motion.div
+        style={{ rotate: flowerRotate }}
+        className="absolute -bottom-48 -right-40 -z-10 w-130 lg:-bottom-64 lg:-right-24 lg:w-190"
+      >
         <Flower />
       </motion.div>
 
@@ -52,23 +55,12 @@ export function ReportHero({ report }: { report: ImpactReport }) {
             className="mt-3 block text-5xl font-medium lg:text-7xl"
           >
             {report.title}
+            {label && <span className="mt-2 block text-2xl font-normal text-report-pink lg:text-3xl">{label}</span>}
           </motion.span>
         </h1>
-        <motion.div
-          initial={{ y: 40 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
-        >
+        <motion.div initial={{ y: 40 }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.4, ease: EASE }}>
           <p className="mt-5 max-w-xl text-lg text-white/90 lg:text-xl">{report.tagline}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <DownloadButton pdf={report.pdf} className="bg-white text-report-purple" />
-            <a
-              href="#welcome"
-              className="border border-white/60 px-6 py-3 font-heading font-medium transition-colors hover:bg-white/10"
-            >
-              Start reading
-            </a>
-          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-3">{actions}</div>
         </motion.div>
       </div>
     </header>

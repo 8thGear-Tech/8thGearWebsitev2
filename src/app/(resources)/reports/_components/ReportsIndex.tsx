@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MotionConfig, motion } from "framer-motion";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
+import { detailedReportPath, reportOverviewPath } from "@/data/reports/paths";
 import type { ImpactReport } from "@/data/reports/types";
 
 type ReportSummary = Pick<ImpactReport, "slug" | "year" | "title" | "tagline" | "cover" | "pdf">;
@@ -21,7 +22,11 @@ export function ReportsIndex({ reports }: { reports: ReportSummary[] }) {
           <ul className="mt-12 space-y-16">
             {reports.map((report) => (
               <li key={report.slug} className="grid items-center gap-8 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-14">
-                <Link href={`/reports/${report.slug}`} className="block" aria-label={`Read the ${report.year} ${report.title}`}>
+                <Link
+                  href={reportOverviewPath(report.slug)}
+                  className="block"
+                  aria-label={`${report.year} ${report.title} overview`}
+                >
                   <motion.div
                     initial={{ opacity: 0, y: 30, rotate: 0 }}
                     animate={{ opacity: 1, y: 0, rotate: -2 }}
@@ -39,10 +44,16 @@ export function ReportsIndex({ reports }: { reports: ReportSummary[] }) {
                   <p className="mt-3 max-w-lg text-lg">{report.tagline}</p>
                   <div className="mt-7 flex flex-wrap gap-3">
                     <Link
-                      href={`/reports/${report.slug}`}
+                      href={reportOverviewPath(report.slug)}
                       className="inline-flex items-center gap-2 bg-report-magenta px-6 py-3 font-heading font-medium text-white transition-colors hover:bg-report-purple"
                     >
-                      Read the report <FiArrowRight aria-hidden />
+                      See the overview <FiArrowRight aria-hidden />
+                    </Link>
+                    <Link
+                      href={detailedReportPath(report.slug)}
+                      className="inline-flex items-center border border-report-purple px-6 py-3 font-heading font-medium text-report-purple transition-colors hover:bg-report-purple hover:text-white"
+                    >
+                      Read the detailed report
                     </Link>
                     {report.pdf && (
                       <a

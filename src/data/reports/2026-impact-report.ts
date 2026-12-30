@@ -13,6 +13,16 @@ export const impactReport2026: ImpactReport = {
   cover: img("cover"),
   ogImage: "/images/reports/2026-impact-report/og.jpg",
   heroImage: img("collage"),
+  yearArt: {
+    width: 1700,
+    height: 560,
+    digits: [
+      { src: img("year-1"), x: 0, y: 1, width: 392, height: 551 },
+      { src: img("year-2"), x: 396, y: 0, width: 486, height: 560 },
+      { src: img("year-3"), x: 889, y: 1, width: 392, height: 551 },
+      { src: img("year-4"), x: 1280, y: 9, width: 420, height: 551 },
+    ],
+  },
   pdf: { href: "/pdfs/8thgear-2026-impact-report.pdf", size: "14 MB" },
 
   welcome: {

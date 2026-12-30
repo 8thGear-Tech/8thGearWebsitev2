@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import type { ImpactReport } from "@/data/reports/types";
 import { EASE } from "./primitives";
 
@@ -39,15 +39,19 @@ export function ReportHero({ report, label, actions }: { report: ImpactReport; l
 
       <div className="mx-auto max-w-300 px-5 pb-14 lg:px-8 lg:pb-20">
         <h1>
-          <motion.span
-            style={{ y: yearY }}
-            className="relative -mt-[0.62em] flex font-heading text-[clamp(6.5rem,25vw,19rem)] font-bold leading-[0.95] tracking-tight"
-          >
-            <span className="sr-only">{report.year} </span>
-            {[...report.year].map((digit, index) => (
-              <YearDigit key={index} digit={digit} index={index} />
-            ))}
-          </motion.span>
+          <span className="sr-only">{report.year} </span>
+          {report.yearArt ? (
+            <YearArt art={report.yearArt} y={yearY} />
+          ) : (
+            <motion.span
+              style={{ y: yearY }}
+              className="relative -mt-[0.62em] flex font-heading text-[clamp(6.5rem,25vw,19rem)] font-bold leading-[0.95] tracking-tight"
+            >
+              {[...report.year].map((digit, index) => (
+                <YearDigit key={index} digit={digit} index={index} />
+              ))}
+            </motion.span>
+          )}
           <motion.span
             initial={{ y: 40 }}
             animate={{ y: 0 }}
@@ -67,7 +71,45 @@ export function ReportHero({ report, label, actions }: { report: ImpactReport; l
   );
 }
 
-/** The cover's outlined 3D numerals: a solid copy sits behind an outlined one. Hover to press it flat. */
+/** The cover's own lettering. The digit faces are see-through, so the photos and colour show behind them. */
+function YearArt({ art, y }: { art: NonNullable<ImpactReport["yearArt"]>; y: MotionValue<number> }) {
+  const percent = (value: number, total: number) => `${(value / total) * 100}%`;
+  return (
+    <motion.span aria-hidden style={{ y }} className="relative block w-[clamp(16.5rem,63.75vw,48.5rem)]">
+      <span className="relative -mt-[22%] block" style={{ aspectRatio: `${art.width} / ${art.height}` }}>
+        {art.digits.map((digit, index) => (
+          <motion.span
+            key={digit.src}
+            initial={{ y: 90, rotate: index % 2 ? 8 : -8 }}
+            animate={{ y: 0, rotate: 0 }}
+            whileHover={{ y: -10, rotate: index % 2 ? 2 : -2 }}
+            transition={{ type: "spring", stiffness: 130, damping: 14, delay: 0.25 + index * 0.09 }}
+            className="absolute block"
+            style={{
+              left: percent(digit.x, art.width),
+              top: percent(digit.y, art.height),
+              width: percent(digit.width, art.width),
+            }}
+          >
+            {/* Already sized and compressed; resampling would blur the dot pattern. */}
+            <Image
+              src={digit.src}
+              alt=""
+              width={digit.width}
+              height={digit.height}
+              preload
+              unoptimized
+              draggable={false}
+              className="h-auto w-full select-none"
+            />
+          </motion.span>
+        ))}
+      </span>
+    </motion.span>
+  );
+}
+
+/** Stand-in for reports without lettering art: a solid copy sits behind an outlined one. Hover to press it flat. */
 function YearDigit({ digit, index }: { digit: string; index: number }) {
   return (
     <motion.span

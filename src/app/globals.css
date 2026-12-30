@@ -24,6 +24,14 @@
   --color-grey-bg: #f4f6f8;
   --color-grey-border: #e2e8f0;
 
+  /* Impact report palette (sampled from the printed 2026 report), used under /reports */
+  --color-report-purple: #4b1d6e;
+  --color-report-magenta: #a6016d;
+  --color-report-green: #0d6e5f;
+  --color-report-ink: #241b2a;
+  --color-report-blush: #fbf7f6;
+  --color-report-pink: #ff9ad5;
+
   --shadow-brand: 0 2px 14px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.04);
   --shadow-brand-md: 0 6px 24px rgba(0, 0, 0, 0.09);
   --shadow-brand-lg: 0 16px 44px rgba(0, 0, 0, 0.14);
